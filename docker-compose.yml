@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    image: pv-cleaning-accounting:latest
+    ports:
+      - "8000:8000"
+    environment:
+      PV_DB_PATH: /data/pv.db
+    volumes:
+      - pv-data:/data
+    restart: unless-stopped
+
+volumes:
+  pv-data:
